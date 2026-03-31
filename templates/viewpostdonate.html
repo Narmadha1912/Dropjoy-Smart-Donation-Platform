@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Kind Heart Charity </title>
+
+    <!-- CSS FILES -->
+    <link href="../static/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="../static/css/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="../static/css/templatemo-kind-heart-charity.css" rel="stylesheet">
+    <!--
+
+TemplateMo 581 Kind Heart Charity
+
+https://templatemo.com/tm-581-kind-heart-charity
+
+-->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500&display=swap');
+ 
+    #section_4 {
+      background: #F5F2EE;
+      padding: 64px 0;
+    }
+ 
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      color: #C0392B;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+ 
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      color: #1E1D1A;
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+ 
+    .section-sub {
+      font-family: 'DM Sans', sans-serif;
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 36px;
+    }
+ 
+    /* ── Toolbar ── */
+    .posts-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+ 
+    .posts-search {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+    }
+ 
+    .posts-search svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      stroke: #aaa;
+      fill: none;
+      pointer-events: none;
+    }
+ 
+    .posts-search input {
+      width: 100%;
+      padding: 10px 16px 10px 38px;
+      border: 1px solid #DDD9D3;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      background: #fff;
+      color: #1E1D1A;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+ 
+    .posts-search input:focus {
+      border-color: #C0392B;
+      box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+    }
+ 
+    .posts-filter {
+      padding: 10px 14px;
+      border: 1px solid #DDD9D3;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      background: #fff;
+      color: #1E1D1A;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+ 
+    .posts-filter:focus { border-color: #C0392B; }
+ 
+    .posts-count {
+      font-size: 13px;
+      color: #999;
+      white-space: nowrap;
+    }
+ 
+    /* ── Card Grid ── */
+    .post-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+ 
+    /* ── Post Card ── */
+    .post-card {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #EAE7E2;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s, box-shadow 0.22s;
+      animation: cardIn 0.35s ease both;
+    }
+ 
+    .post-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+    }
+ 
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    /* colour accent bar at top — cycles through warm palette */
+    .post-card-accent {
+      height: 4px;
+      background: #C0392B;
+    }
+ 
+    .post-card-accent.v1 { background: #C0392B; }
+    .post-card-accent.v2 { background: #E8624A; }
+    .post-card-accent.v3 { background: #BA7517; }
+ 
+    .post-card-body {
+      padding: 22px 22px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+ 
+    /* header row: badge + date */
+    .post-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+ 
+    .cat-badge {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 100px;
+      background: #FAECE7;
+      color: #993C1D;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+ 
+    .post-date {
+      font-size: 12px;
+      color: #BBBBBB;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+ 
+    .post-date svg {
+      width: 12px;
+      height: 12px;
+      stroke: #CCC;
+      fill: none;
+      flex-shrink: 0;
+    }
+ 
+    /* title */
+    .post-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #1E1D1A;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+ 
+    /* org row */
+    .post-org {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+ 
+    .org-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #F1EFE8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+ 
+    .org-dot svg {
+      width: 14px;
+      height: 14px;
+      stroke: #888;
+      fill: none;
+    }
+ 
+    .org-name {
+      font-size: 13px;
+      color: #777;
+      font-weight: 500;
+    }
+ 
+    /* description */
+    .post-desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: #888;
+      line-height: 1.6;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+ 
+    /* footer actions */
+    .post-card-footer {
+      padding: 14px 22px;
+      border-top: 1px solid #F0EDE8;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+ 
+    .btn-org {
+      flex: 1;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid #DDD9D3;
+      background: #fff;
+      color: #444;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+ 
+    .btn-org svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      flex-shrink: 0;
+    }
+ 
+    .btn-org:hover {
+      background: #F5F2EE;
+      border-color: #C0392B;
+      color: #C0392B;
+    }
+ 
+    .btn-donate {
+      flex: 1;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: none;
+      background: #C0392B;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+ 
+    .btn-donate svg {
+      width: 14px;
+      height: 14px;
+      stroke: #fff;
+      fill: none;
+      flex-shrink: 0;
+    }
+ 
+    .btn-donate:hover { background: #A93226; }
+    .btn-donate:active { transform: scale(0.97); }
+ 
+    /* empty state */
+    .posts-empty {
+      grid-column: 1 / -1;
+      padding: 60px 20px;
+      text-align: center;
+      color: #BBBBBB;
+    }
+ 
+    .posts-empty svg {
+      width: 48px;
+      height: 48px;
+      stroke: #DDD;
+      fill: none;
+      margin-bottom: 16px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+ 
+    .posts-empty p { font-size: 14px; margin: 0; }
+ 
+    @media (max-width: 640px) {
+      .post-card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body id="section_1">
+
+    <header class="site-header">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-lg-8 col-12 d-flex flex-wrap">
+                    <p class="d-flex me-4 mb-0">
+                        <i class="bi-geo-alt me-2"></i>
+                        Raja Colony , chennai 
+                    </p>
+
+                    <p class="d-flex mb-0">
+                        <i class="bi-envelope me-2"></i>
+
+                        <a href="mailto:info@company.com">
+                            info@company.com
+                        </a>
+                    </p>
+                </div>
+
+                <div class="col-lg-3 col-12 ms-auto d-lg-block d-none">
+                    <ul class="social-icon">
+                        <li class="social-icon-item">
+                            <a href="#" class="social-icon-link bi-twitter"></a>
+                        </li>
+
+                        <li class="social-icon-item">
+                            <a href="#" class="social-icon-link bi-facebook"></a>
+                        </li>
+
+                        <li class="social-icon-item">
+                            <a href="#" class="social-icon-link bi-instagram"></a>
+                        </li>
+
+                        <li class="social-icon-item">
+                            <a href="#" class="social-icon-link bi-youtube"></a>
+                        </li>
+
+                        <li class="social-icon-item">
+                            <a href="#" class="social-icon-link bi-whatsapp"></a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg bg-light shadow-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="../static/images/logo.png" class="logo img-fluid" alt="Kind Heart Charity">
+                <span>
+                    Kind Heart Charity
+                    <small>Non-profit Organization</small>
+                </span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                     <li class="nav-item">
+                        <a class="nav-link click-scroll" href="{{url_for('dashboard')}}">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="{{url_for('viewpostdonate')}}">View Post</a>
+                    </li>
+
+                
+                      <li class="nav-item">
+                        <a class="nav-link click-scroll" href="{{url_for('viewdonatedata')}}">View Donated details</a>
+                    </li>
+
+                
+                    <li class="nav-item">
+                        <a class="nav-link " href="{{url_for('index')}}">Logout</a>
+                    </li>
+
+               
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+   
+
+
+
+   <section class="volunteer-section section-padding" id="section_4">
+<div class="container">
+    <div class="row">
+      <div class="col-12">
+ 
+        <!-- Section header -->
+        <p class="section-eyebrow">Causes &amp; Campaigns</p>
+        <h2 class="section-heading">Our Active Posts</h2>
+        <p class="section-sub">Browse campaigns, view organizations, and support a cause you believe in.</p>
+ 
+        <!-- Toolbar -->
+        <div class="posts-toolbar">
+          <div class="posts-search">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="postSearch" placeholder="Search posts, categories, organizations…" oninput="filterPosts()">
+          </div>
+ 
+          <select class="posts-filter" id="catFilter" onchange="filterPosts()">
+            <option value="">All Categories</option>
+            {% for block in message %}
+            <option value="{{ block[3] }}">{{ block[3] }}</option>
+            {% endfor %}
+          </select>
+ 
+          <span class="posts-count" id="postsCount"></span>
+        </div>
+ 
+        <!-- Card grid -->
+        <div class="post-card-grid" id="post-card-container">
+ 
+          {% for block in message %}
+          <div class="post-card"
+               data-title="{{ block[1] | lower }}"
+               data-cat="{{ block[3] | lower }}"
+               data-org="{{ block[6] | lower }}"
+               data-desc="{{ block[2] | lower }}">
+ 
+            <div class="post-card-accent v{{ (loop.index % 3) + 1 }}"></div>
+ 
+            <div class="post-card-body">
+ 
+              <!-- meta row -->
+              <div class="post-card-meta">
+                <span class="cat-badge">{{ block[3] }}</span>
+                <span class="post-date">
+                  <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  {{ block[4] }}
+                </span>
+              </div>
+ 
+              <!-- title -->
+              <h5 class="post-title">{{ block[1] }}</h5>
+ 
+              <!-- org row -->
+              <div class="post-org">
+                <div class="org-dot">
+                  <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+                  </svg>
+                </div>
+                <span class="org-name">{{ block[6] }}</span>
+              </div>
+ 
+              <!-- description -->
+              <p class="post-desc">{{ block[2] }}</p>
+ 
+            </div>
+ 
+            <!-- actions -->
+            <div class="post-card-footer">
+              <button class="btn-org"
+                data-bs-toggle="modal"
+                data-bs-target="#viewCharityModal"
+                onclick="loadCharityDetails('{{ block[5] }}')">
+                <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                View Org
+              </button>
+ 
+              <button class="btn-donate"
+                data-bs-toggle="modal"
+                data-id="{{ block[0] }}"
+                onclick="setModalId(this)"
+                data-bs-target="#addCategoryModal">
+                <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                Donate
+              </button>
+            </div>
+ 
+          </div>
+          {% endfor %}
+ 
+          <!-- empty state injected by JS -->
+          <div class="posts-empty" id="postsEmpty" style="display:none;">
+            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+            </svg>
+            <p>No posts match your search.</p>
+          </div>
+ 
+        </div><!-- /.post-card-grid -->
+ 
+      </div>
+    </div>
+  </div>
+</section>
+<div class="modal fade" id="viewCharityModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Charity Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body" id="charityDetails">
+        Loading...
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal for Adding Category -->
+<div class="modal fade" id="addCategoryModal" tabindex="-1" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content text-dark">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addCategoryModalLabel">Add Donation</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="category-form" action="/donatenow" method="post" >
+          <input type="hidden" name="categoryIdInput" id="categoryIdInput" class="form-control" >
+          <div class="mb-3">
+            <textarea name="cata-message" rows="3" class="form-control" id="cata-message" placeholder="Description" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Donate Now</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/../static/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  function setModalId(button) {
+    const id = button.getAttribute('data-id');
+    document.getElementById('categoryIdInput').value = id;
+  }
+</script>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-12 mb-4">
+                    <img src="../static/images/logo.png" class="logo img-fluid" alt="">
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12 mb-4">
+                    <h5 class="site-footer-title mb-3">Quick Links</h5>
+
+                    <ul class="footer-menu">
+                        <li class="footer-menu-item"><a href="#" class="footer-menu-link">Our Story</a></li>
+
+                        <li class="footer-menu-item"><a href="#" class="footer-menu-link">Newsroom</a></li>
+
+                        <li class="footer-menu-item"><a href="#" class="footer-menu-link">Causes</a></li>
+
+                        <li class="footer-menu-item"><a href="#" class="footer-menu-link">Become a volunteer</a></li>
+
+                        <li class="footer-menu-item"><a href="#" class="footer-menu-link">Partner with us</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12 mx-auto">
+                    <h5 class="site-footer-title mb-3">Contact Infomation</h5>
+
+                    <p class="text-white d-flex mb-2">
+                        <i class="bi-telephone me-2"></i>
+
+                        <a href="tel: 305-240-9671" class="site-footer-link">
+                            305-240-9671
+                        </a>
+                    </p>
+
+                    <p class="text-white d-flex">
+                        <i class="bi-envelope me-2"></i>
+
+                        <a href="mailto:info@yourgmail.com" class="site-footer-link">
+                            donate@charity.org
+                        </a>
+                    </p>
+
+                    <p class="text-white d-flex mt-3">
+                        <i class="bi-geo-alt me-2"></i>
+                        Raja coloney, chennai
+                    </p>
+
+                    <a href="#" class="custom-btn btn mt-3">Get Direction</a>
+                </div>
+            </div>
+        </div>
+
+   
+    </footer>
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="../static/js/jquery.min.js"></script>
+    <script src="../static/js/bootstrap.min.js"></script>
+    <script src="../static/js/jquery.sticky.js"></script>
+    <script src="../static/js/click-scroll.js"></script>
+    <script src="../static/js/counter.js"></script>
+    <script src="../static/js/custom.js"></script>
+<script>
+function loadCharityDetails(charityId) {
+
+    fetch('/get_charity/' + charityId)
+    .then(response => response.json())
+    .then(data => {
+
+        document.getElementById("charityDetails").innerHTML = `
+            <p><strong>Name:</strong> ${data.name}</p>
+            <p><strong>Email:</strong> ${data.email}</p>
+            <p><strong>License Number:</strong> ${data.license_number}</p>
+            <p><strong>Phone:</strong> ${data.mno}</p>
+            <p><strong>Address:</strong> ${data.address}</p>
+            <p><strong>Status:</strong> ${data.status}</p>
+        `;
+    });
+
+}
+</script>
+ <script>
+    (function () {
+      /* dedupe category filter */
+      var sel = document.getElementById('catFilter');
+      if (sel) {
+        var seen = new Set();
+        Array.from(sel.options).forEach(function (o) {
+          if (!o.value) return;
+          if (seen.has(o.value)) { o.remove(); } else { seen.add(o.value); }
+        });
+      }
+ 
+      /* init count */
+      updateCount();
+ 
+      function updateCount() {
+        var cards = document.querySelectorAll('#post-card-container .post-card');
+        var visible = Array.from(cards).filter(function (c) { return c.style.display !== 'none'; }).length;
+        var el = document.getElementById('postsCount');
+        if (el) el.textContent = visible + ' post' + (visible !== 1 ? 's' : '');
+        var empty = document.getElementById('postsEmpty');
+        if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
+      }
+ 
+      window.filterPosts = function () {
+        var q = (document.getElementById('postSearch').value || '').toLowerCase().trim();
+        var cat = (document.getElementById('catFilter').value || '').toLowerCase();
+        var cards = document.querySelectorAll('#post-card-container .post-card');
+        var idx = 0;
+        cards.forEach(function (card) {
+          var matchQ = !q ||
+            (card.dataset.title || '').includes(q) ||
+            (card.dataset.cat || '').includes(q) ||
+            (card.dataset.org || '').includes(q) ||
+            (card.dataset.desc || '').includes(q);
+          var matchC = !cat || (card.dataset.cat || '').includes(cat);
+          if (matchQ && matchC) {
+            card.style.display = '';
+            card.style.animationDelay = (idx * 40) + 'ms';
+            idx++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+        updateCount();
+      };
+    })();
+  </script>
+</body>
+
+</html>

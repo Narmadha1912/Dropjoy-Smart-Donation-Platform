@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fair Distribution</title>
+    <link href="../static/css/bootstrap.min.css" rel="stylesheet">
+<link href="../static/css/templatemo-kind-heart-charity.css" rel="stylesheet">
+<style>
+  .ch-table-card { ... }
+</style>
+</head>
+<body>
+
+<h2>Fair Donation Distribution</h2>
+
+<section class="volunteer-section section-padding">
+  <div class="container">
+
+    <p style="color: rgb(255, 255, 255);">Admin Panel</p>
+    <h2 class="ch-title">Fair Donation Distribution</h2>
+    
+
+    <div class="ch-table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Post Title</th>
+            <th>Description</th>
+            <th>Donations</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for post in posts %}
+          <tr>
+            
+            <td>{{ post.title }}</td>
+<td>{{ post.description }}</td>
+<td>{{ post.donations }}</td>
+
+<td>
+  {% if post.priority > 12 %}
+    <span style="color:rgb(221, 208, 208); font-weight:bold;">High ({{ post.priority }})</span>
+  {% elif post.priority > 10 %}
+    <span style="color:orange;">Medium ({{ post.priority }})</span>
+  {% else %}
+    <span style="color:rgb(69, 255, 69);">Low ({{ post.priority }})</span>
+  {% endif %}
+</td>
+
+          </tr>
+          {% endfor %}
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

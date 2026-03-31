@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Priority Posts</title>
+</head>
+<body>
+
+<h2>Smart Priority Posts</h2>
+
+{% if posts %}
+    {% for post in posts %}
+    <div style="border:1px solid black; margin:10px; padding:10px;">
+        
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.postdetails }}</p>
+
+        <p><b>Orphanage:</b> {{ post.orphange_name }}</p>
+        <p><b>Priority Score:</b> {{ post.priority }}</p>
+
+    </div>
+    {% endfor %}
+{% else %}
+    <p>No posts available yet. <a href="{{ url_for('viewpostdonate') }}">View all posts</a></p>
+{% endif %}
+
+</body>
+</html>
